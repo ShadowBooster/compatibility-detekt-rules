@@ -6,6 +6,11 @@ import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import com.shadowbooster.detekt.LanguageVersionFeatureRule
+import com.shadowbooster.detekt.Kotlin11FeaturesRule
+import com.shadowbooster.detekt.Kotlin13FeaturesRule
+import com.shadowbooster.detekt.Kotlin15FeaturesRule
+import com.shadowbooster.detekt.Kotlin19FeaturesRule
 
 private fun configWithVersion(version: String) =
     TestConfig(LanguageVersionFeatureRule.LANGUAGE_VERSION_KEY to version)

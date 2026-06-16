@@ -19,14 +19,14 @@ import org.jetbrains.kotlin.lexer.KtTokens
  *
  * Reads `language-version` from the rule's detekt config block (e.g. "1.0", "1.3", "2.0").
  * A finding is only reported when the configured language version is strictly less than
- * [stable or expermental since], meaning the feature is unavailable at the declared version.
+ * [stable or experimental since], meaning the feature is unavailable at the declared version.
  *
  * Example detekt.yml:
  * ```yaml
  * LanguageVersionFeatures:
- *   Kotlin11Features:
- *     language-version: '1.0'
  *   Kotlin13Features:
+ *     language-version: '1.0'
+ *   Kotlin15Features:
  *     language-version: '1.0'
  * ```
  */
@@ -55,7 +55,6 @@ abstract class LanguageVersionFeatureRule(
         }
     }
 
-
     protected fun activeIssue(): Issue? = when {
         languageVersion < experimentalSince -> majorIssue
         languageVersion < stableSince -> minorIssue
@@ -77,14 +76,14 @@ class Kotlin11FeaturesRule(config: Config = Config.empty) : LanguageVersionFeatu
     stableSince = KotlinVersion(1, 3),
 ) {
     override val majorIssue = Issue(
-        id = "Kotlin11Features",
+        id = "Kotlin13Features",  
         severity = Severity.Defect,
         description = "Detects suspend functions before Kotlin 1.1 (not yet experimental)",
         debt = Debt.FIVE_MINS,
     )
 
     override val minorIssue = Issue(
-        id = "Kotlin11Features",
+        id = "Kotlin13Features",  
         severity = Severity.Minor,
         description = "Detects suspend functions before Kotlin 1.3 (experimental only)",
         debt = Debt.FIVE_MINS,
@@ -111,17 +110,17 @@ class Kotlin13FeaturesRule(config: Config = Config.empty) : LanguageVersionFeatu
     stableSince = KotlinVersion(1, 5),
 ) {
     override val majorIssue = Issue(
-        id = "Kotlin13Features",
+        id = "Kotlin15Features", 
         severity = Severity.Defect,
         description = "Detects Kotlin 1.3+ features (inline classes, unsigned types) before experimental",
         debt = Debt.FIVE_MINS,
     )
 
     override val minorIssue = Issue(
-        id = "Kotlin13Features",
+        id = "Kotlin15Features",  
         severity = Severity.Minor,
         description = "Detects Kotlin 1.3+ features (inline classes, unsigned types) before stable",
-        debt = Debt.FIVE_MINS, 
+        debt = Debt.FIVE_MINS,
     )
 
     private val unsignedTypes = setOf("UByte", "UInt", "ULong", "UShort")
